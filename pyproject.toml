@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llm-eval-lab"
+version = "0.1.0"
+description = "Small, honest LLM eval experiments with deterministic scoring and measured baselines."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rama Sai Dandamudi" }]
+keywords = ["llm", "evals", "telugu", "code-switching", "benchmarks"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
