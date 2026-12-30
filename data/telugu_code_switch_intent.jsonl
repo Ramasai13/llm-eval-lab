@@ -1,0 +1,20 @@
+{"id": "tc01", "input": "Hello, ela unnav? Chaala rojulayindi", "expected": "greeting", "tags": ["code-switch"]}
+{"id": "tc02", "input": "Namaste andi, bagunnara?", "expected": "greeting", "tags": ["code-switch"]}
+{"id": "tc03", "input": "Hi ra, em chestunnav?", "expected": "greeting", "tags": ["code-switch"]}
+{"id": "tc04", "input": "Tiffin tinnava? Idli ready ga undi", "expected": "food", "tags": ["code-switch"]}
+{"id": "tc05", "input": "Biryani order cheddama lunch ki?", "expected": "food", "tags": ["code-switch"]}
+{"id": "tc06", "input": "Coffee tagava? Nenu chai chestunna", "expected": "food", "tags": ["code-switch"]}
+{"id": "tc07", "input": "Annam tinesi paduko, late ayindi", "expected": "food", "tags": ["code-switch"]}
+{"id": "tc08", "input": "Flight ticket book chesava Hyderabad ki?", "expected": "travel", "tags": ["code-switch"]}
+{"id": "tc09", "input": "Train late ga undi, station lo unna", "expected": "travel", "tags": ["code-switch"]}
+{"id": "tc10", "input": "Airport ki vellali repu morning", "expected": "travel", "tags": ["code-switch"]}
+{"id": "tc11", "input": "Bus miss ayya, next bus eppudu?", "expected": "travel", "tags": ["code-switch"]}
+{"id": "tc12", "input": "Meeting undi 3 ki, deploy kuda cheyyali", "expected": "work", "tags": ["code-switch"]}
+{"id": "tc13", "input": "Office nunchi call chesta, deadline daggara padindi", "expected": "work", "tags": ["code-switch"]}
+{"id": "tc14", "input": "Code review chesava? Bug fix ayinda?", "expected": "work", "tags": ["code-switch"]}
+{"id": "tc15", "input": "Amma call chesindi, intiki rammani", "expected": "family", "tags": ["code-switch"]}
+{"id": "tc16", "input": "Nanna health ela undi ippudu?", "expected": "family", "tags": ["code-switch"]}
+{"id": "tc17", "input": "Akka pillalu school ki vellara?", "expected": "family", "tags": ["code-switch"]}
+{"id": "tc18", "input": "Anna intiki vastunnadu Sunday", "expected": "family", "tags": ["code-switch"]}
+{"id": "tc19", "input": "Bagunnava? Chaala happy ga kanipistunnav", "expected": "greeting", "tags": ["code-switch"]}
+{"id": "tc20", "input": "Repu office ki vellala leda work from home aa?", "expected": "work", "tags": ["code-switch", "hard"]}
