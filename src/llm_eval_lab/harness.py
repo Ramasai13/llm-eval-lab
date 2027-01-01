@@ -33,11 +33,13 @@ class Report:
     accuracy: float
     mean_latency_ms: float
     failures: list[dict]
+    cost_usd_per_1k: float = 0.0
 
     def markdown_row(self) -> str:
         return (
             f"| {self.system_name} | {self.correct}/{self.total} | "
-            f"{self.accuracy:.1%} | {self.mean_latency_ms:.2f} ms |"
+            f"{self.accuracy:.1%} | {self.mean_latency_ms:.2f} ms | "
+            f"${self.cost_usd_per_1k:.4f} |"
         )
 
 
@@ -54,7 +56,34 @@ def normalize(text: str) -> str:
     return " ".join(text.strip().lower().strip(".!?").split())
 
 
-def run_eval(name: str, system: System, cases: list[EvalCase]) -> Report:
+def cost_per_1k_from_pricing(
+    avg_input_tokens: float,
+    avg_output_tokens: float,
+    input_usd_per_1m_tokens: float,
+    output_usd_per_1m_tokens: float,
+) -> float:
+    """Dollars per 1,000 classifications from per-1M-token model pricing.
+
+    Token counts are averages measured over the eval set, so the cost
+    column is comparable across a free local model ($0) and a hosted one.
+    """
+    values = (avg_input_tokens, avg_output_tokens,
+              input_usd_per_1m_tokens, output_usd_per_1m_tokens)
+    if any(v < 0 for v in values):
+        raise ValueError("token counts and prices must be non-negative")
+    per_call = (avg_input_tokens * input_usd_per_1m_tokens
+                + avg_output_tokens * output_usd_per_1m_tokens) / 1_000_000
+    return per_call * 1_000
+
+
+def run_eval(
+    name: str,
+    system: System,
+    cases: list[EvalCase],
+    cost_per_call_usd: float = 0.0,
+) -> Report:
+    if cost_per_call_usd < 0:
+        raise ValueError("cost_per_call_usd must be non-negative")
     failures, latencies, correct = [], [], 0
     for case in cases:
         start = time.perf_counter()
@@ -71,6 +100,7 @@ def run_eval(name: str, system: System, cases: list[EvalCase]) -> Report:
         accuracy=correct / len(cases) if cases else 0.0,
         mean_latency_ms=sum(latencies) / len(latencies) if latencies else 0.0,
         failures=failures,
+        cost_usd_per_1k=cost_per_call_usd * 1_000,
     )
 
 
