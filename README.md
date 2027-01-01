@@ -40,7 +40,7 @@ python3 -m unittest discover -s tests -v
 
 - [ ] Grow the set to 200 cases with a held-out split
 - [ ] First model run: a small open model via Ollama, same harness
-- [ ] Cost column: dollars per 1k classifications next to accuracy
+- [x] Cost column: dollars per 1k classifications next to accuracy (baselines are $0; `cost_per_1k_from_pricing` converts per-1M-token model pricing using measured average token counts)
 - [ ] Publish the dataset card on Hugging Face
 
 ## License

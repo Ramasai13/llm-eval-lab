@@ -23,8 +23,8 @@ def main() -> None:
     lines = [
         "# Baseline results: Telugu-English code-switch intent (20 cases)",
         "",
-        "| System | Correct | Accuracy | Mean latency |",
-        "|---|---|---|---|",
+        "| System | Correct | Accuracy | Mean latency | Cost / 1k |",
+        "|---|---|---|---|---|",
         *[r.markdown_row() for r in reports],
         "",
         "Note: the keyword list was hand-written for this vocabulary, so 100%",
